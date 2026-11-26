@@ -1,0 +1,72 @@
+# Desenha os bairros de todos os municípios do Brasil com o CNEFE 2022 do IBGE. Um job por estado, em paralelo.
+# Rodar uma vez (Actions > bairros-brasil > Run workflow). Depois, só quando o IBGE publicar um cadastro novo.
+# Cada estado para de pegar municípios novos aos 320 minutos e guarda o que fez; se algum estado não terminar,
+# rode o workflow de novo (só com esse estado, se quiser): ele pula quem já tem arquivo.
+name: bairros-brasil
+on:
+  workflow_dispatch:
+    inputs:
+      ufs:
+        description: 'Estados separados por espaço (vazio = todos)'
+        required: false
+        default: ''
+      forcar:
+        description: 'Refazer quem já tem arquivo (true/false)'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+concurrency: dados
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      ufs: ${{ steps.u.outputs.ufs }}
+    steps:
+      - id: u
+        run: |
+          U="${{ github.event.inputs.ufs }}"
+          [ -z "$U" ] && U="AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
+          echo "ufs=$(echo $U | jq -R -c 'split(" ")')" >> "$GITHUB_OUTPUT"
+  estado:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        uf: ${{ fromJson(needs.lista.outputs.ufs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - name: Bairros de ${{ matrix.uf }}
+        run: |
+          ARGS="--uf ${{ matrix.uf }} --ate-minutos 320"; [ "${{ github.event.inputs.forcar }}" = "true" ] && ARGS="$ARGS --forcar"
+          python pipeline/bairros_ibge.py $ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bairros-${{ matrix.uf }}
+          path: dados/bairros/[0-9]*.json
+          if-no-files-found: ignore
+  juntar:
+    needs: estado
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bairros-*
+          path: dados/bairros
+          merge-multiple: true
+      - run: python pipeline/bairros_ibge.py --indice
+      - name: Gravar
+        run: |
+          git config user.name "PreveNet dados"; git config user.email "dados@prevenet.invalid"
+          git add dados/bairros; git diff --cached --quiet || git commit -m "Bairros do IBGE (CNEFE 2022)"; git push

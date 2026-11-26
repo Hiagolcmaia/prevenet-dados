@@ -1,0 +1,29 @@
+# Atualiza os dados abertos do PreveNet todo mês e grava no próprio repositório (a Cloudflare Pages publica a pasta dados/ sozinha depois do commit).
+name: dados-mensais
+on:
+  schedule:
+    - cron: '17 6 9 * *'   # dia 9 de cada mês, 3h17 em Brasília (a Anatel e o M-Lab já publicaram o mês anterior)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: dados
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - name: Provedores de todas as cidades (Anatel)
+        run: python pipeline/anatel_mensal.py
+        continue-on-error: true   # se a Anatel mudar o arquivo, o M-Lab ainda atualiza; o resumo do job mostra o erro
+      - name: Velocidade medida por rede (M-Lab), Brasil e mundo
+        run: python pipeline/mlab_mensal.py
+      - name: Testes dos pipelines
+        run: python tests/test_anatel_mensal.py && python tests/test_mlab_mensal.py
+      - name: Gravar
+        run: |
+          git config user.name "PreveNet dados"; git config user.email "dados@prevenet.invalid"
+          git add dados; git diff --cached --quiet || git commit -m "Dados abertos do mês (Anatel e M-Lab)"; git push

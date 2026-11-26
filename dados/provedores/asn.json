@@ -1,0 +1,19 @@
+{
+  "sobre": "Marca comercial de cada rede (ASN) quando o nome registrado engana. Ex.: AS28171 está registrada como S. O. do Brasil Telecom, mas é a Zamix (PeeringDB: SuperOnda Telecom / ZAMIX). O site também aplica as correções confirmadas por 3 aparelhos ou mais na tabela provider_corrections (função asn_brands). Para incluir: confira o ASN em bgp.he.net ou peeringdb.com e adicione aqui.",
+  "atualizado": "2026-11-24",
+  "marcas": {
+    "4230": "Claro", "22085": "Claro", "28573": "Claro",
+    "10429": "Vivo", "18881": "Vivo", "26599": "Vivo", "27699": "Vivo",
+    "26615": "TIM",
+    "7738": "Oi", "8167": "Oi",
+    "14593": "Starlink",
+    "28649": "Desktop",
+    "14868": "Ligga",
+    "16735": "Algar Telecom", "53006": "Algar Telecom",
+    "28126": "Brisanet",
+    "28146": "Mhnet",
+    "28171": "Zamix",
+    "28258": "Powerline",
+    "13335": "Cloudflare (VPN)"
+  }
+}
