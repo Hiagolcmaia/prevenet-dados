@@ -46,7 +46,8 @@ def cnefe_rows(code):
     html = requests.get(pasta, timeout=60).text
     m = re.search(r'href="(' + code + r'_[^"]+\.zip)"', html)
     if not m:
-        raise SystemExit('não achei o arquivo do município ' + code)
+        # município sem arquivo no CNEFE (ex.: criado depois do censo): pula só ele, o estado continua
+        raise FileNotFoundError('não achei o arquivo do município ' + code)
     z = zipfile.ZipFile(io.BytesIO(requests.get(pasta + m.group(1), timeout=600).content))
     nome = [n for n in z.namelist() if n.lower().endswith('.csv')][0]
     with z.open(nome) as f:

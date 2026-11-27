@@ -14,6 +14,10 @@ on:
         description: 'Refazer quem já tem arquivo (true/false)'
         required: false
         default: 'false'
+      de_execucao:
+        description: 'Número de uma execução anterior para aproveitar os estados que ela já fez (vazio = começar do zero)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency: dados
@@ -42,11 +46,21 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r pipeline/requirements.txt
+      - name: Aproveitar o que uma execução anterior já fez
+        if: ${{ github.event.inputs.de_execucao != '' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: bairros-${{ matrix.uf }}
+          path: dados/bairros
+          run-id: ${{ github.event.inputs.de_execucao }}
+          github-token: ${{ github.token }}
       - name: Bairros de ${{ matrix.uf }}
         run: |
           ARGS="--uf ${{ matrix.uf }} --ate-minutos 320"; [ "${{ github.event.inputs.forcar }}" = "true" ] && ARGS="$ARGS --forcar"
           python pipeline/bairros_ibge.py $ARGS
       - uses: actions/upload-artifact@v4
+        if: always()   # guarda o que deu certo mesmo se algum município falhar
         with:
           name: bairros-${{ matrix.uf }}
           path: dados/bairros/[0-9]*.json
@@ -69,4 +83,6 @@ jobs:
       - name: Gravar
         run: |
           git config user.name "PreveNet dados"; git config user.email "dados@prevenet.invalid"
-          git add dados/bairros; git diff --cached --quiet || git commit -m "Bairros do IBGE (CNEFE 2022)"; git push
+          git add dados/bairros; git diff --cached --quiet || git commit -m "Bairros do IBGE (CNEFE 2022)"
+          # outra rotina pode ter gravado enquanto este rodava: junta com o que está no GitHub antes de enviar
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && exit 0; sleep $((i * 15)); done; exit 1

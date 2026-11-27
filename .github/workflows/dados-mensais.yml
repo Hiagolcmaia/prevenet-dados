@@ -26,4 +26,5 @@ jobs:
       - name: Gravar
         run: |
           git config user.name "PreveNet dados"; git config user.email "dados@prevenet.invalid"
-          git add dados; git diff --cached --quiet || git commit -m "Dados abertos do mês (Anatel e M-Lab)"; git push
+          git add dados; git diff --cached --quiet || git commit -m "Dados abertos do mês (Anatel e M-Lab)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && exit 0; sleep $((i * 15)); done; exit 1
