@@ -15,6 +15,7 @@ Este repositório tem **só os dados abertos e as rotinas que os atualizam**. O 
 | `dados/mlab/cidades/<PAÍS>.json` | velocidade medida por rede nas cidades com mais testes de cada país | M-Lab | todo mês |
 | `dados/bairros/<código IBGE>.json` | contorno aproximado dos bairros de cada município, feito com os endereços do Censo 2022 | IBGE (CNEFE 2022) | quando o IBGE publicar um cadastro novo |
 | `dados/provedores/asn.json` | nome comercial de cada rede (ASN), para mostrar "Zamix" em vez da razão social | curadoria do PreveNet | quando precisa |
+| `dados/paises/capacidades.json` | o que existe em cada país, em cada nível (rua, bairro, cidade, país): as fontes com a ficha de cada uma (nível, data, frequência, licença, uso comercial, cobertura, amostra mínima, arquivo), o medido antes do declarado, se o programa é vendido no país e problemas típicos (falta de luz, franquia, CGNAT, satélite, horário de pico). Só entram fontes com licença conferida | pesquisa por país do PreveNet | quando entra uma fonte nova |
 
 Os arquivos são publicados em `https://prevenet-dados.pages.dev/` com a mesma estrutura da pasta `dados/` (por exemplo, `https://prevenet-dados.pages.dev/anatel/MG.json`).
 

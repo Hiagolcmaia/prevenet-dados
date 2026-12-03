@@ -1,0 +1,851 @@
+{
+ "versao": 1,
+ "gerado": "2026-12-03",
+ "sobre": "O que o PreveNet sabe e pode mostrar em cada país. \"niveis\": as fontes de cada nível, do menor (rua) ao maior (país), o medido antes do declarado; país sem \"niveis\" usa o do mundo (\"padrao\"). Só fontes com licença conferida entram; as da pesquisa ficam em candidatas.json até a validação. \"vigia\": o programa é vendido no país. \"warp\": a rota WARP pode ser usada. Gerado por ferramentas/capacidades.py.",
+ "regras": {
+  "minimo_comunidade": {
+   "testes": 5,
+   "aparelhos": 3
+  },
+  "minimo_mlab": 30,
+  "ordem_niveis": [
+   "rua",
+   "bairro",
+   "cidade",
+   "pais"
+  ],
+  "medido_vale_mais": true
+ },
+ "fontes": {
+  "comunidade": {
+   "nome": "Testes de velocidade feitos no PreveNet",
+   "tipo": "medido",
+   "niveis": [
+    "rua",
+    "bairro",
+    "cidade",
+    "pais"
+   ],
+   "arquivo": "banco do PreveNet: area_stats (geohash de 7 letras, bairro, cidade, país)",
+   "data": "ao vivo",
+   "frequencia": "contínua",
+   "licenca": "dado próprio do PreveNet",
+   "comercial": true,
+   "cobertura": "onde as pessoas testam",
+   "amostra_minima": {
+    "testes": 5,
+    "aparelhos": 3
+   }
+  },
+  "mlab": {
+   "nome": "Measurement Lab (M-Lab)",
+   "tipo": "medido",
+   "niveis": [
+    "cidade",
+    "pais"
+   ],
+   "arquivo": "mlab/mundo.json, mlab/cidades/<PAÍS>.json, mlab/br-cidades.json",
+   "data": "mês anterior",
+   "frequencia": "mensal (dia 9)",
+   "licenca": "domínio público (CC0)",
+   "comercial": true,
+   "cobertura": "todos os países; cidades com mais testes",
+   "amostra_minima": {
+    "testes": 30
+   },
+   "licenca_link": "https://www.measurementlab.net/data/"
+  },
+  "anatel": {
+   "nome": "Anatel (dados abertos de banda larga fixa)",
+   "tipo": "declarado",
+   "niveis": [
+    "cidade"
+   ],
+   "arquivo": "anatel/<UF>.json, anatel/cidades.json",
+   "data": "mês anterior",
+   "frequencia": "mensal (dia 9)",
+   "licenca": "dados abertos do governo federal (Lei 12.527/2011, Decreto 8.777/2016)",
+   "comercial": true,
+   "cobertura": "os 5.570 municípios do Brasil",
+   "amostra_minima": null,
+   "licenca_link": "https://dados.gov.br/dados/organizacoes/visualizar/agencia-nacional-de-telecomunicacoes"
+  },
+  "ibge-cnefe": {
+   "nome": "IBGE, endereços do Censo 2022 (CNEFE)",
+   "tipo": "contorno",
+   "niveis": [
+    "bairro"
+   ],
+   "arquivo": "bairros/<código IBGE>.json",
+   "data": "2022 (Censo)",
+   "frequencia": "quando o IBGE publicar um cadastro novo",
+   "licenca": "dados abertos do governo federal",
+   "comercial": true,
+   "cobertura": "os municípios do Brasil",
+   "amostra_minima": null
+  },
+  "overture-divisions": {
+   "nome": "Overture Maps, camada divisions (bairros)",
+   "tipo": "contorno",
+   "niveis": [
+    "bairro"
+   ],
+   "arquivo": "lido direto no navegador (divisions.pmtiles)",
+   "data": "versão mensal do Overture",
+   "frequencia": "mensal",
+   "licenca": "ODbL (vem do OpenStreetMap)",
+   "comercial": true,
+   "cobertura": "onde o Overture tem bairros",
+   "amostra_minima": null,
+   "licenca_link": "https://docs.overturemaps.org/attribution/"
+  }
+ },
+ "padrao": {
+  "rua": [
+   "comunidade"
+  ],
+  "bairro": [
+   "comunidade"
+  ],
+  "cidade": [
+   "comunidade",
+   "mlab"
+  ],
+  "pais": [
+   "comunidade",
+   "mlab"
+  ],
+  "contorno_bairro": [
+   "overture-divisions"
+  ]
+ },
+ "paises": {
+  "AE": {
+   "nome": "",
+   "problemas": [],
+   "vigia": true,
+   "warp": "consultar"
+  },
+  "AG": {
+   "nome": "Antígua e Barbuda",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "AR": {
+   "nome": "Argentina",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "AT": {
+   "nome": "Áustria",
+   "problemas": [
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "AU": {
+   "nome": "Austrália",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "BB": {
+   "nome": "Barbados",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "BE": {
+   "nome": "Bélgica",
+   "problemas": [
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "BG": {
+   "nome": "Bulgária",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "BO": {
+   "nome": "Bolívia",
+   "problemas": [
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "BR": {
+   "nome": "Brasil",
+   "problemas": [
+    "falta-de-luz",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado",
+   "niveis": {
+    "rua": [
+     "comunidade"
+    ],
+    "bairro": [
+     "comunidade"
+    ],
+    "cidade": [
+     "comunidade",
+     "mlab",
+     "anatel"
+    ],
+    "pais": [
+     "comunidade",
+     "mlab"
+    ],
+    "contorno_bairro": [
+     "ibge-cnefe",
+     "overture-divisions"
+    ]
+   }
+  },
+  "BS": {
+   "nome": "Bahamas",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "BY": {
+   "nome": "",
+   "problemas": [],
+   "vigia": false,
+   "warp": "ligado"
+  },
+  "BZ": {
+   "nome": "Belize",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "CA": {
+   "nome": "Canadá",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "CH": {
+   "nome": "Suíça",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "CL": {
+   "nome": "Chile",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "CN": {
+   "nome": "",
+   "problemas": [],
+   "vigia": true,
+   "warp": "desligado"
+  },
+  "CO": {
+   "nome": "Colômbia",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "CR": {
+   "nome": "Costa Rica",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "CU": {
+   "nome": "Cuba",
+   "problemas": [
+    "falta-de-luz"
+   ],
+   "vigia": false,
+   "warp": "ligado"
+  },
+  "CZ": {
+   "nome": "Tchéquia",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "DE": {
+   "nome": "Alemanha",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "DK": {
+   "nome": "Dinamarca",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "DM": {
+   "nome": "Dominica",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "DO": {
+   "nome": "República Dominicana",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "EC": {
+   "nome": "Equador",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "EG": {
+   "nome": "Egito",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "ES": {
+   "nome": "Espanha",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "FI": {
+   "nome": "Finlândia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "FK": {
+   "nome": "Ilhas Malvinas",
+   "problemas": [
+    "franquia",
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "FR": {
+   "nome": "França",
+   "problemas": [
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "GB": {
+   "nome": "Reino Unido",
+   "problemas": [
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "GD": {
+   "nome": "Granada",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "GF": {
+   "nome": "Guiana Francesa",
+   "problemas": [
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "GT": {
+   "nome": "Guatemala",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "GY": {
+   "nome": "Guiana",
+   "problemas": [
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "HN": {
+   "nome": "Honduras",
+   "problemas": [
+    "falta-de-luz"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "HT": {
+   "nome": "Haiti",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "HU": {
+   "nome": "Hungria",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "ID": {
+   "nome": "Indonésia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "IE": {
+   "nome": "Irlanda",
+   "problemas": [
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "IN": {
+   "nome": "Índia",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "IQ": {
+   "nome": "",
+   "problemas": [],
+   "vigia": true,
+   "warp": "desligado"
+  },
+  "IR": {
+   "nome": "",
+   "problemas": [],
+   "vigia": false,
+   "warp": "ligado"
+  },
+  "IS": {
+   "nome": "Islândia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "IT": {
+   "nome": "Itália",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "JM": {
+   "nome": "Jamaica",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "JP": {
+   "nome": "Japão",
+   "problemas": [
+    "falta-de-luz",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "KE": {
+   "nome": "Quênia",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "KN": {
+   "nome": "São Cristóvão e Névis",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "KP": {
+   "nome": "",
+   "problemas": [],
+   "vigia": false,
+   "warp": "ligado"
+  },
+  "KR": {
+   "nome": "Coreia do Sul",
+   "problemas": [
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "LC": {
+   "nome": "Santa Lúcia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "LI": {
+   "nome": "Liechtenstein",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "LU": {
+   "nome": "Luxemburgo",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "MA": {
+   "nome": "Marrocos",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "MD": {
+   "nome": "Moldávia",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "MX": {
+   "nome": "México",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "satelite"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "MY": {
+   "nome": "Malásia",
+   "problemas": [
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "NG": {
+   "nome": "Nigéria",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "NI": {
+   "nome": "Nicarágua",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "NL": {
+   "nome": "Países Baixos",
+   "problemas": [
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "NO": {
+   "nome": "Noruega",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "NZ": {
+   "nome": "Nova Zelândia",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PA": {
+   "nome": "Panamá",
+   "problemas": [
+    "falta-de-luz"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PE": {
+   "nome": "Peru",
+   "problemas": [
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PH": {
+   "nome": "Filipinas",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PL": {
+   "nome": "Polônia",
+   "problemas": [
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PR": {
+   "nome": "Porto Rico",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PT": {
+   "nome": "Portugal",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "PY": {
+   "nome": "Paraguai",
+   "problemas": [
+    "falta-de-luz"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "RO": {
+   "nome": "Romênia",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "RU": {
+   "nome": "",
+   "problemas": [],
+   "vigia": false,
+   "warp": "desligado"
+  },
+  "SE": {
+   "nome": "Suécia",
+   "problemas": [
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "SK": {
+   "nome": "Eslováquia",
+   "problemas": [
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "SR": {
+   "nome": "Suriname",
+   "problemas": [
+    "falta-de-luz"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "SV": {
+   "nome": "El Salvador",
+   "problemas": [
+    "falta-de-luz"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "SY": {
+   "nome": "",
+   "problemas": [],
+   "vigia": false,
+   "warp": "ligado"
+  },
+  "TH": {
+   "nome": "Tailândia",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "TR": {
+   "nome": "Turquia",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "consultar"
+  },
+  "TT": {
+   "nome": "Trinidad e Tobago",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "US": {
+   "nome": "Estados Unidos",
+   "problemas": [
+    "franquia",
+    "cgnat",
+    "satelite",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "UY": {
+   "nome": "Uruguai",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "VC": {
+   "nome": "São Vicente e Granadinas",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "VE": {
+   "nome": "Venezuela",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": false,
+   "warp": "ligado"
+  },
+  "VN": {
+   "nome": "Vietnã",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  },
+  "ZA": {
+   "nome": "África do Sul",
+   "problemas": [
+    "falta-de-luz",
+    "franquia",
+    "cgnat",
+    "pico"
+   ],
+   "vigia": true,
+   "warp": "ligado"
+  }
+ }
+}
