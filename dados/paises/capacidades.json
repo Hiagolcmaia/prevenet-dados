@@ -12,6 +12,7 @@
    "rua",
    "bairro",
    "cidade",
+   "estado",
    "pais"
   ],
   "medido_vale_mais": true
@@ -24,9 +25,10 @@
     "rua",
     "bairro",
     "cidade",
+    "estado",
     "pais"
    ],
-   "arquivo": "banco do PreveNet: area_stats (geohash de 7 letras, bairro, cidade, país)",
+   "arquivo": "banco do PreveNet: area_cells, area_stats, state_stats e country_stats (rua, bairro, cidade, estado, país)",
    "data": "ao vivo",
    "frequencia": "contínua",
    "licenca": "dado próprio do PreveNet",
@@ -60,9 +62,10 @@
    "nome": "Anatel (dados abertos de banda larga fixa)",
    "tipo": "declarado",
    "niveis": [
-    "cidade"
+    "cidade",
+    "estado"
    ],
-   "arquivo": "anatel/<UF>.json, anatel/cidades.json",
+   "arquivo": "anatel/<UF>.json (no estado, o site soma as cidades do arquivo), anatel/cidades.json",
    "data": "mês anterior",
    "frequencia": "mensal (dia 9)",
    "licenca": "dados abertos do governo federal (Lei 12.527/2011, Decreto 8.777/2016)",
@@ -113,6 +116,9 @@
    "comunidade",
    "mlab"
   ],
+  "estado": [
+   "comunidade"
+  ],
   "pais": [
    "comunidade",
    "mlab"
@@ -120,6 +126,10 @@
   "contorno_bairro": [
    "overture-divisions"
   ]
+ },
+ "estado_padrao": {
+  "nome": "região",
+  "genero": "f"
  },
  "paises": {
   "AE": {
@@ -143,7 +153,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "AT": {
    "nome": "Áustria",
@@ -151,7 +165,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "AU": {
    "nome": "Austrália",
@@ -163,7 +181,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "BB": {
    "nome": "Barbados",
@@ -177,7 +199,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f"
+   }
   },
   "BG": {
    "nome": "Bulgária",
@@ -194,7 +220,11 @@
     "satelite"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "departamento",
+    "genero": "m"
+   }
   },
   "BR": {
    "nome": "Brasil",
@@ -205,6 +235,10 @@
    ],
    "vigia": true,
    "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   },
    "niveis": {
     "rua": [
      "comunidade"
@@ -215,6 +249,10 @@
     "cidade": [
      "comunidade",
      "mlab",
+     "anatel"
+    ],
+    "estado": [
+     "comunidade",
      "anatel"
     ],
     "pais": [
@@ -254,13 +292,21 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "CH": {
    "nome": "Suíça",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "cantão",
+    "genero": "m"
+   }
   },
   "CL": {
    "nome": "Chile",
@@ -271,13 +317,21 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f"
+   }
   },
   "CN": {
    "nome": "",
    "problemas": [],
    "vigia": true,
-   "warp": "desligado"
+   "warp": "desligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "CO": {
    "nome": "Colômbia",
@@ -288,7 +342,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "departamento",
+    "genero": "m"
+   }
   },
   "CR": {
    "nome": "Costa Rica",
@@ -322,7 +380,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "DK": {
    "nome": "Dinamarca",
@@ -351,7 +413,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "EG": {
    "nome": "Egito",
@@ -366,7 +432,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "comunidade autônoma",
+    "genero": "f"
+   }
   },
   "FI": {
    "nome": "Finlândia",
@@ -389,7 +459,11 @@
     "satelite"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f"
+   }
   },
   "GB": {
    "nome": "Reino Unido",
@@ -397,7 +471,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "nação",
+    "genero": "f"
+   }
   },
   "GD": {
    "nome": "Granada",
@@ -454,7 +532,11 @@
    "nome": "Indonésia",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "IE": {
    "nome": "Irlanda",
@@ -463,7 +545,11 @@
     "cgnat"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m"
+   }
   },
   "IN": {
    "nome": "Índia",
@@ -473,7 +559,11 @@
     "cgnat"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "IQ": {
    "nome": "",
@@ -500,7 +590,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f"
+   }
   },
   "JM": {
    "nome": "Jamaica",
@@ -516,7 +610,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "KE": {
    "nome": "Quênia",
@@ -527,7 +625,11 @@
     "satelite"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m"
+   }
   },
   "KN": {
    "nome": "São Cristóvão e Névis",
@@ -595,7 +697,11 @@
     "satelite"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "MY": {
    "nome": "Malásia",
@@ -614,7 +720,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "NI": {
    "nome": "Nicarágua",
@@ -628,13 +738,21 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "NO": {
    "nome": "Noruega",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m"
+   }
   },
   "NZ": {
    "nome": "Nova Zelândia",
@@ -645,7 +763,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f"
+   }
   },
   "PA": {
    "nome": "Panamá",
@@ -662,7 +784,11 @@
     "cgnat"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "departamento",
+    "genero": "m"
+   }
   },
   "PH": {
    "nome": "Filipinas",
@@ -672,7 +798,11 @@
     "cgnat"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f"
+   }
   },
   "PL": {
    "nome": "Polônia",
@@ -681,7 +811,11 @@
     "cgnat"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "voivodia",
+    "genero": "f"
+   }
   },
   "PR": {
    "nome": "Porto Rico",
@@ -697,7 +831,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m"
+   }
   },
   "PY": {
    "nome": "Paraguai",
@@ -705,7 +843,11 @@
     "falta-de-luz"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "departamento",
+    "genero": "m"
+   }
   },
   "RO": {
    "nome": "Romênia",
@@ -728,7 +870,11 @@
     "cgnat"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m"
+   }
   },
   "SK": {
    "nome": "Eslováquia",
@@ -782,7 +928,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "consultar"
+   "warp": "consultar",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   },
   "TT": {
    "nome": "Trinidad e Tobago",
@@ -799,7 +949,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "UY": {
    "nome": "Uruguai",
@@ -810,7 +964,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "departamento",
+    "genero": "m"
+   }
   },
   "VC": {
    "nome": "São Vicente e Granadinas",
@@ -826,7 +984,11 @@
     "cgnat"
    ],
    "vigia": false,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "estado",
+    "genero": "m"
+   }
   },
   "VN": {
    "nome": "Vietnã",
@@ -847,7 +1009,11 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "província",
+    "genero": "f"
+   }
   }
  }
 }
