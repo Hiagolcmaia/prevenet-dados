@@ -133,6 +133,17 @@
   "genero": "f"
  },
  "paises": {
+  "AD": {
+   "nome": "Andorra",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
+  },
   "AE": {
    "nome": "",
    "problemas": [],
@@ -143,7 +154,29 @@
    "nome": "Antígua e Barbuda",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "paróquia",
+    "genero": "f",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
+  },
+  "AL": {
+   "nome": "Albânia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "AR": {
    "nome": "Argentina",
@@ -188,11 +221,30 @@
     "genero": "m"
    }
   },
+  "AZ": {
+   "nome": "Azerbaijão",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "zoom": 8
+   }
+  },
   "BB": {
    "nome": "Barbados",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "paróquia",
+    "genero": "f",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "BE": {
    "nome": "Bélgica",
@@ -271,7 +323,12 @@
    "nome": "Bahamas",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
   },
   "BY": {
    "nome": "",
@@ -364,6 +421,34 @@
    "vigia": false,
    "warp": "ligado"
   },
+  "CV": {
+   "nome": "Cabo Verde",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "concelho",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
+  },
+  "CY": {
+   "nome": "Chipre",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 6,
+    "iso": [
+     "lvl5"
+    ]
+   }
+  },
   "CZ": {
    "nome": "Tchéquia",
    "problemas": [
@@ -421,6 +506,20 @@
     "genero": "f"
    }
   },
+  "EE": {
+   "nome": "Estônia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
+  },
   "EG": {
    "nome": "Egito",
    "problemas": [],
@@ -453,7 +552,12 @@
     "satelite"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
   },
   "FR": {
    "nome": "França",
@@ -483,7 +587,15 @@
    "nome": "Granada",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "paróquia",
+    "genero": "f",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "GF": {
    "nome": "Guiana Francesa",
@@ -493,11 +605,38 @@
    "vigia": true,
    "warp": "ligado"
   },
+  "GR": {
+   "nome": "Grécia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "zoom": 6,
+    "iso": [
+     "lvl5"
+    ]
+   }
+  },
   "GT": {
    "nome": "Guatemala",
    "problemas": [],
    "vigia": true,
    "warp": "ligado"
+  },
+  "GW": {
+   "nome": "Guiné-Bissau",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "iso": [
+     "lvl3"
+    ]
+   }
   },
   "GY": {
    "nome": "Guiana",
@@ -506,6 +645,19 @@
    ],
    "vigia": true,
    "warp": "ligado"
+  },
+  "HK": {
+   "nome": "Hong Kong",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "iso": [
+     "lvl3"
+    ]
+   }
   },
   "HN": {
    "nome": "Honduras",
@@ -528,7 +680,15 @@
     "pico"
    ],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "condado",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "ID": {
    "nome": "Indonésia",
@@ -549,8 +709,12 @@
    "vigia": true,
    "warp": "ligado",
    "estado": {
-    "nome": "condado",
-    "genero": "m"
+    "nome": "província",
+    "genero": "f",
+    "zoom": 6,
+    "iso": [
+     "lvl5"
+    ]
    }
   },
   "IN": {
@@ -583,7 +747,15 @@
    "nome": "Islândia",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "zoom": 6,
+    "iso": [
+     "lvl5"
+    ]
+   }
   },
   "IT": {
    "nome": "Itália",
@@ -602,7 +774,15 @@
    "nome": "Jamaica",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "paróquia",
+    "genero": "f",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "JP": {
    "nome": "Japão",
@@ -663,13 +843,57 @@
    "nome": "Liechtenstein",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl8"
+    ]
+   }
+  },
+  "LS": {
+   "nome": "Lesoto",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 6,
+    "iso": [
+     "lvl5"
+    ]
+   }
   },
   "LU": {
    "nome": "Luxemburgo",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "cantão",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
+  },
+  "LV": {
+   "nome": "Letônia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "município",
+    "genero": "m",
+    "zoom": 6,
+    "iso": [
+     "lvl5"
+    ]
+   }
   },
   "MA": {
    "nome": "Marrocos",
@@ -682,6 +906,17 @@
    "vigia": true,
    "warp": "ligado"
   },
+  "MC": {
+   "nome": "Mônaco",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
+  },
   "MD": {
    "nome": "Moldávia",
    "problemas": [
@@ -690,6 +925,58 @@
    ],
    "vigia": true,
    "warp": "ligado"
+  },
+  "ME": {
+   "nome": "Montenegro",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "município",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
+  },
+  "MG": {
+   "nome": "Madagascar",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "iso": [
+     "lvl3"
+    ]
+   }
+  },
+  "MK": {
+   "nome": "Macedônia do Norte",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "município",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl7"
+    ]
+   }
+  },
+  "MT": {
+   "nome": "Malta",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
   },
   "MX": {
    "nome": "México",
@@ -753,7 +1040,22 @@
    "warp": "ligado",
    "estado": {
     "nome": "condado",
-    "genero": "m"
+    "genero": "m",
+    "zoom": 8
+   }
+  },
+  "NR": {
+   "nome": "Nauru",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
    }
   },
   "NZ": {
@@ -803,7 +1105,10 @@
    "warp": "ligado",
    "estado": {
     "nome": "região",
-    "genero": "f"
+    "genero": "f",
+    "iso": [
+     "lvl3"
+    ]
    }
   },
   "PL": {
@@ -836,7 +1141,11 @@
    "warp": "ligado",
    "estado": {
     "nome": "distrito",
-    "genero": "m"
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
    }
   },
   "PY": {
@@ -860,11 +1169,39 @@
    "vigia": true,
    "warp": "ligado"
   },
+  "RS": {
+   "nome": "Sérvia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
+  },
   "RU": {
    "nome": "",
    "problemas": [],
    "vigia": false,
    "warp": "desligado"
+  },
+  "SC": {
+   "nome": "Seicheles",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "SE": {
    "nome": "Suécia",
@@ -875,7 +1212,30 @@
    "warp": "ligado",
    "estado": {
     "nome": "condado",
-    "genero": "m"
+    "genero": "m",
+    "zoom": 8
+   }
+  },
+  "SG": {
+   "nome": "Singapura",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "zoom": 6
+   }
+  },
+  "SI": {
+   "nome": "Eslovênia",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
    }
   },
   "SK": {
@@ -887,6 +1247,17 @@
    "vigia": true,
    "warp": "ligado"
   },
+  "SM": {
+   "nome": "San Marino",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
+  },
   "SR": {
    "nome": "Suriname",
    "problemas": [
@@ -894,6 +1265,20 @@
    ],
    "vigia": true,
    "warp": "ligado"
+  },
+  "ST": {
+   "nome": "São Tomé e Príncipe",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "SV": {
    "nome": "El Salvador",
@@ -942,6 +1327,17 @@
    "vigia": true,
    "warp": "ligado"
   },
+  "TV": {
+   "nome": "Tuvalu",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
+  },
   "US": {
    "nome": "Estados Unidos",
    "problemas": [
@@ -972,11 +1368,30 @@
     "genero": "m"
    }
   },
+  "VA": {
+   "nome": "Vaticano",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "região",
+    "genero": "f",
+    "nenhum": true
+   }
+  },
   "VC": {
    "nome": "São Vicente e Granadinas",
    "problemas": [],
    "vigia": true,
-   "warp": "ligado"
+   "warp": "ligado",
+   "estado": {
+    "nome": "paróquia",
+    "genero": "f",
+    "zoom": 8,
+    "iso": [
+     "lvl6"
+    ]
+   }
   },
   "VE": {
    "nome": "Venezuela",
@@ -1001,6 +1416,17 @@
    ],
    "vigia": true,
    "warp": "ligado"
+  },
+  "XK": {
+   "nome": "Kosovo",
+   "problemas": [],
+   "vigia": true,
+   "warp": "ligado",
+   "estado": {
+    "nome": "distrito",
+    "genero": "m",
+    "zoom": 6
+   }
   },
   "ZA": {
    "nome": "África do Sul",
