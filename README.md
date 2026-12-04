@@ -27,8 +27,21 @@ Os arquivos são publicados em `https://prevenet-dados.pages.dev/` com a mesma e
 
 ```bash
 pip install -r pipeline/requirements.txt
-python tests/test_anatel_mensal.py && python tests/test_mlab_mensal.py
+python tests/test_anatel_mensal.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py
+python pipeline/conferir.py                      # confere a pasta dados/ como está
 ```
+
+## Como os dados são conferidos antes de publicar
+
+Nenhum dado vai para o ar sem passar por `pipeline/conferir.py`. Se algo estiver errado, a rotina para, nada é gravado e o GitHub avisa por e-mail; o resumo da execução diz o que estava errado.
+
+| Conferência | O que olha |
+|---|---|
+| Formato | as colunas e os tipos que o site espera em cada arquivo (Anatel, M-Lab, bairros, provedores, registro de países) |
+| Faixas possíveis | velocidade e ping não negativos (e abaixo de 20 Gbps e 5 s), porcentagens entre 0 e 100, participações que somam no máximo 100%, nota de qualidade de A a E, meses entre 2019 e o mês atual, o mínimo de testes do M-Lab (30 por rede numa cidade, 100 num país), desenhos dos bairros dentro do Brasil |
+| Códigos oficiais | todo código de município tem 7 números, o estado certo e o dígito verificador do IBGE, e está na lista oficial de municípios (`pipeline/referencia/municipios_ibge.json`, baixada da API de localidades do IBGE a cada rodada) |
+| Contagem | comparada com a versão publicada: se o número de cidades da Anatel cair mais de 2% (10% num estado), as cidades do M-Lab no Brasil mais de 30%, os testes mais de 50%, os países mais de 15% ou os municípios com bairros mais de 1%, ou se o mês voltar para trás, nada é publicado |
+| Dado velho | aviso quando o dado mais novo da Anatel tem mais de 6 meses ou o do M-Lab mais de 3 (o site também avisa na tela) |
 
 ## Uso dos dados
 

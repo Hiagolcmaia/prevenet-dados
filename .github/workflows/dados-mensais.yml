@@ -1,4 +1,7 @@
 # Atualiza os dados abertos do PreveNet todo mês e grava no próprio repositório (a Cloudflare Pages publica a pasta dados/ sozinha depois do commit).
+# Antes de gravar, pipeline/conferir.py confere tudo (formato, faixas possíveis, códigos do IBGE e a contagem comparada
+# com a versão publicada). Se algo estiver errado, nada é gravado e o GitHub avisa por e-mail que a rotina falhou;
+# o resumo da execução diz o que estava errado, em português.
 name: dados-mensais
 on:
   schedule:
@@ -16,15 +19,22 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r pipeline/requirements.txt
+      - name: Testes dos pipelines e da conferência (dados de exemplo)
+        run: python tests/test_anatel_mensal.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py
+      - name: Guardar a versão publicada, para comparar depois
+        run: cp -r dados "$RUNNER_TEMP/antes"
+      - name: Lista oficial de municípios (IBGE)
+        run: python pipeline/conferir.py --baixar-ibge
+        continue-on-error: true   # sem a API do IBGE, vale a cópia guardada em pipeline/referencia
       - name: Provedores de todas as cidades (Anatel)
         run: python pipeline/anatel_mensal.py
-        continue-on-error: true   # se a Anatel mudar o arquivo, o M-Lab ainda atualiza; o resumo do job mostra o erro
+        continue-on-error: true   # se a Anatel mudar o arquivo, o M-Lab ainda atualiza; a conferência mostra o mês que ficou
       - name: Velocidade medida por rede (M-Lab), Brasil e mundo
         run: python pipeline/mlab_mensal.py
-      - name: Testes dos pipelines
-        run: python tests/test_anatel_mensal.py && python tests/test_mlab_mensal.py
+      - name: Conferir antes de publicar (formato, faixas, códigos do IBGE e contagem comparada com a versão publicada)
+        run: python pipeline/conferir.py --antes "$RUNNER_TEMP/antes"
       - name: Gravar
         run: |
           git config user.name "PreveNet dados"; git config user.email "dados@prevenet.invalid"
-          git add dados; git diff --cached --quiet || git commit -m "Dados abertos do mês (Anatel e M-Lab)"
+          git add dados pipeline/referencia; git diff --cached --quiet || git commit -m "Dados abertos do mês (Anatel e M-Lab), conferidos"
           for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && exit 0; sleep $((i * 15)); done; exit 1

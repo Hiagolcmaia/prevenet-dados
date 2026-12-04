@@ -74,12 +74,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r pipeline/requirements.txt
+      - name: Guardar a versão publicada, para comparar depois
+        run: mkdir -p "$RUNNER_TEMP/antes" && cp -r dados/bairros "$RUNNER_TEMP/antes/bairros"
       - uses: actions/download-artifact@v4
         with:
           pattern: bairros-*
           path: dados/bairros
           merge-multiple: true
       - run: python pipeline/bairros_ibge.py --indice
+      - name: Conferir antes de publicar (códigos do IBGE, desenhos dentro do Brasil, contagem)
+        run: python pipeline/conferir.py --so bairros --antes "$RUNNER_TEMP/antes"
       - name: Gravar
         run: |
           git config user.name "PreveNet dados"; git config user.email "dados@prevenet.invalid"
