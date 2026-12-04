@@ -17,6 +17,9 @@ def linhas():
     out.append('2026;9;OUTROS;Zamix Multiplay Telecomunicacoes Ltda;0;PP;RJ;Volta Redonda;3306305;> 34Mbps;600;FTTH;Fibra;PF;Internet;33000')
     out.append('2026;9;TELEFONICA;TELEFONICA BRASIL S.A.;0;GP;RJ;Volta Redonda;3306305;> 34Mbps;300;FTTH;Fibra;PF;Internet;22000')
     out.append('2026;3;OUTROS;Zamix Multiplay Telecomunicacoes Ltda;0;PP;RJ;Volta Redonda;3306305;> 34Mbps;600;FTTH;Fibra;PF;Internet;30000')
+    # a Anatel também conta acessos nas lagoas Mirim e dos Patos (códigos 4300001 e 4300002, que não são município)
+    out.append('2026;9;OUTROS;PROVEDOR DA LAGOA LTDA;0;PP;RS;Lagoa Mirim;4300001;> 34Mbps;100;Rádio;Radio;PF;Internet;12')
+    out.append('2026;9;OUTROS;PROVEDOR DA LAGOA LTDA;0;PP;RS;Lagoa dos Patos;4300002;> 34Mbps;100;Rádio;Radio;PF;Internet;7')
     return '\n'.join(out) + '\n'
 
 def main():
@@ -42,6 +45,7 @@ def main():
     assert rj[5][0][1] == 600 and rj[5][0][4] == 100, rj
     idx = json.load(open(os.path.join(pasta, 'index.json')))
     assert idx['mes'] == '2026-09' and idx['cidades'] == 2, idx
+    assert not os.path.exists(os.path.join(pasta, 'RS.json')), 'as lagoas (4300001 e 4300002) não são município: ficam de fora'
     print('ok: Juiz de Fora com', len(jf[5]), 'provedores, Zamix incluída; mês', idx['mes'])
 
 if __name__ == '__main__':

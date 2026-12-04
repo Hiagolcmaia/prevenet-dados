@@ -19,6 +19,7 @@ download). As colunas são achadas pelo nome, de forma tolerante. Rode uma vez, 
 a Anatel tiver mudado algo. O teste com dados sintéticos está em tests/test_anatel_mensal.py.
 """
 import argparse, collections, io, json, os, re, sys, unicodedata, zipfile
+from conferir import REF_IBGE, Relatorio, codigo_ibge, ler_ref
 
 URL = 'https://www.anatel.gov.br/dadosabertos/paineis_de_dados/acessos/acessos_banda_larga_fixa.zip'
 FONTE = 'Anatel, dados abertos: Acessos de Banda Larga Fixa (todas as cidades), Selos de Qualidade e Reclamações (Anatel Consumidor)'
@@ -125,6 +126,23 @@ def processar(zf, max_prov):
     return ult, acc, fib, vel, acc6, cidade
 
 
+def so_municipios(acc, cidade, ref=None):
+    """Tira os códigos que não são município: a Anatel também conta acessos em áreas como as lagoas Mirim e dos
+    Patos (4300001 e 4300002), que não estão na lista do IBGE. Usa o dígito verificador e o estado do código e, com a
+    lista oficial (pipeline/referencia/municipios_ibge.json), a presença nela. Devolve os códigos tirados."""
+    rel, fora = Relatorio(), []
+    for ib in sorted(cidade):
+        if not codigo_ibge(ib, rel, 'Anatel', cidade[ib][1] or None, ref):
+            fora.append(ib)
+    for ib in fora:
+        del cidade[ib]
+    for k in [k for k in acc if k[0] in fora]:
+        del acc[k]
+    if fora:
+        print('fora (não são município do IBGE):', ', '.join(fora), file=sys.stderr)
+    return fora
+
+
 def montar(ult, acc, fib, vel, acc6, cidade, antigo, max_prov):
     por_cidade = collections.defaultdict(list)
     for (ib, prov), a in acc.items():
@@ -191,9 +209,11 @@ def gravar(saida, mes, pasta):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--zip'); ap.add_argument('--saida', default=SAIDA); ap.add_argument('--max-prov', type=int, default=15)
+    ap.add_argument('--ref', default=REF_IBGE, help='lista oficial de municípios do IBGE (se existir)')
     a = ap.parse_args(argv)
     zf = zipfile.ZipFile(open(a.zip, 'rb') if a.zip else baixar())
     ult, acc, fib, vel, acc6, cidade = processar(zf, a.max_prov)
+    so_municipios(acc, cidade, ler_ref(a.ref))
     if len(cidade) < 1000 and not a.zip:
         raise SystemExit('poucas cidades (%d): algo mudou na Anatel; nada foi gravado' % len(cidade))
     saida = montar(ult, acc, fib, vel, acc6, cidade, ler_antigo(a.saida), a.max_prov)

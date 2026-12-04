@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-03",
+ "gerado": "2026-12-04",
  "sobre": "O que o PreveNet sabe e pode mostrar em cada país. \"niveis\": as fontes de cada nível, do menor (rua) ao maior (país), o medido antes do declarado; país sem \"niveis\" usa o do mundo (\"padrao\"). Só fontes com licença conferida entram; as da pesquisa ficam em candidatas.json até a validação. \"vigia\": o programa é vendido no país. \"warp\": a rota WARP pode ser usada. Gerado por ferramentas/capacidades.py.",
  "regras": {
   "minimo_comunidade": {
@@ -53,7 +53,8 @@
    "amostra_minima": {
     "testes": 30
    },
-   "licenca_link": "https://www.measurementlab.net/data/"
+   "licenca_link": "https://www.measurementlab.net/data/",
+   "velho_meses": 3
   },
   "anatel": {
    "nome": "Anatel (dados abertos de banda larga fixa)",
@@ -66,8 +67,9 @@
    "frequencia": "mensal (dia 9)",
    "licenca": "dados abertos do governo federal (Lei 12.527/2011, Decreto 8.777/2016)",
    "comercial": true,
-   "cobertura": "os 5.570 municípios do Brasil",
+   "cobertura": "os 5.571 municípios do Brasil",
    "amostra_minima": null,
+   "velho_meses": 6,
    "licenca_link": "https://dados.gov.br/dados/organizacoes/visualizar/agencia-nacional-de-telecomunicacoes"
   },
   "ibge-cnefe": {
