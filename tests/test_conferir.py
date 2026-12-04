@@ -267,6 +267,39 @@ def teste_registro_de_paises():
 
 
 @caso
+def teste_contorno_dos_paises():
+    """o contorno de reserva de cada país (Natural Earth): nome certo, polígono fechado, coordenadas possíveis, e pelo
+    menos 200 países (menos que isso é pasta quebrada)"""
+    quad = lambda x, y: [[[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1], [x, y]]]
+    def muitos(d):
+        for i in range(205):
+            cc = chr(65 + i // 26) + chr(65 + i % 26)
+            d['paises/contornos/%s.json' % cc] = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'cc': cc, 'name': 'País ' + cc},
+                                                    'geometry': {'type': 'Polygon', 'coordinates': quad(i % 170, 0)}}]}
+    rel, out = rodar(com(muitos), so=('paises',))
+    assert not rel.erros, rel.erros
+    assert out['paises']['contornos'] == 205, out
+    def ruins(d):
+        muitos(d)
+        d['paises/contornos/AA.json']['features'][0]['geometry']['coordinates'][0].pop()               # anel aberto
+        d['paises/contornos/AB.json']['features'][0]['geometry']['coordinates'] = quad(200, 0)          # fora do mapa
+        d['paises/contornos/AC.json']['features'][0]['properties']['cc'] = 'ZZ'                         # código trocado
+        d['paises/contornos/br.json'] = d['paises/contornos/AD.json']                                   # nome errado
+    rel, _ = rodar(com(ruins), so=('paises',))
+    for p in ('AA.json: anel aberto', 'AB.json: coordenada fora do mapa', 'AC.json: código (ZZ)', 'br.json: o nome tem de ser'):
+        assert tem_erro(rel, p), (p, rel.erros)
+    def poucos(d):
+        d['paises/contornos/BR.json'] = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'cc': 'BR', 'name': 'Brasil'},
+                                          'geometry': {'type': 'Polygon', 'coordinates': quad(-50, -20)}}]}
+    rel, _ = rodar(com(poucos), so=('paises',))
+    assert tem_erro(rel, 'parece pasta quebrada'), rel.erros
+    # a contagem comparada com a versão publicada
+    rel = C.Relatorio()
+    C.comparar(rel, {'paises': {'paises': 113, 'contornos': 237}}, {'paises': {'paises': 113, 'contornos': 210}})
+    assert tem_erro(rel, 'O número de países com contorno caiu'), rel.erros
+
+
+@caso
 def teste_queda_na_contagem_para_tudo():
     antes = {'anatel': {'cidades': 5571, 'ufs': {'MG': 853, 'RJ': 92}, 'mes': (2026, 8)},
              'mlab': {'br_cidades': 1417, 'br_testes': 100000, 'paises': 203, 'paises_cidades': 185, 'mes': (2026, 9)},

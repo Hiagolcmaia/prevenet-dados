@@ -16,6 +16,7 @@ Este repositório tem **só os dados abertos e as rotinas que os atualizam**. O 
 | `dados/mlab/cidades/<PAÍS>.json` | velocidade medida por rede nas cidades com mais testes de cada país | M-Lab | todo mês |
 | `dados/bairros/<código IBGE>.json` | contorno aproximado dos bairros de cada município, feito com os endereços do Censo 2022 | IBGE (CNEFE 2022) | quando o IBGE publicar um cadastro novo |
 | `dados/provedores/asn.json` | nome comercial de cada rede (ASN), para mostrar "Zamix" em vez da razão social | curadoria do PreveNet | quando precisa |
+| `dados/paises/contornos/<PAÍS>.json` | o contorno de cada país (código ISO de duas letras), a reserva do site quando o OpenStreetMap não devolve o contorno do país (como no Azerbaijão e na Palestina) ou está fora do ar | Natural Earth 1:50m, domínio público (`pipeline/contornos_paises.py`) | quando o Natural Earth publicar versão nova |
 | `dados/paises/capacidades.json` | o que existe em cada país, em cada nível (rua, bairro, cidade, estado, país): as fontes com a ficha de cada uma (nível, data, frequência, licença, uso comercial, cobertura, amostra mínima, arquivo), o medido antes do declarado, se o programa é vendido no país e problemas típicos (falta de luz, franquia, CGNAT, satélite, horário de pico). Só entram fontes com licença conferida | pesquisa por país do PreveNet | quando entra uma fonte nova |
 
 Os arquivos são publicados em `https://prevenet-dados.pages.dev/` com a mesma estrutura da pasta `dados/` (por exemplo, `https://prevenet-dados.pages.dev/anatel/MG.json`).
@@ -28,7 +29,7 @@ Os arquivos são publicados em `https://prevenet-dados.pages.dev/` com a mesma e
 
 ```bash
 pip install -r pipeline/requirements.txt
-python tests/test_anatel_mensal.py && python tests/test_anatel_resumo.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py
+python tests/test_anatel_mensal.py && python tests/test_anatel_resumo.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py && python tests/test_contornos_paises.py
 python pipeline/conferir.py                      # confere a pasta dados/ como está
 ```
 
@@ -38,7 +39,7 @@ Nenhum dado vai para o ar sem passar por `pipeline/conferir.py`. Se algo estiver
 
 | Conferência | O que olha |
 |---|---|
-| Formato | as colunas e os tipos que o site espera em cada arquivo (Anatel, M-Lab, bairros, provedores, registro de países) |
+| Formato | as colunas e os tipos que o site espera em cada arquivo (Anatel, M-Lab, bairros, provedores, registro de países, contorno dos países: polígonos fechados, coordenadas possíveis, o código certo) |
 | Faixas possíveis | velocidade e ping não negativos (e abaixo de 20 Gbps e 5 s), porcentagens entre 0 e 100, participações que somam no máximo 100%, nota de qualidade de A a E, meses entre 2019 e o mês atual, o mínimo de testes do M-Lab (30 por rede numa cidade, 100 num país), desenhos dos bairros dentro do Brasil |
 | Somas que batem | a Anatel somada (`resumo.json`): cada estado com as cidades do arquivo dele, o Brasil com os estados, e a mesma conta feita de novo na hora dando o mesmo arquivo (se um estado mudou e o resumo não, nada é publicado) |
 | Códigos oficiais | todo código de município tem 7 números, o estado certo e o dígito verificador do IBGE, e está na lista oficial de municípios (`pipeline/referencia/municipios_ibge.json`, baixada da API de localidades do IBGE a cada rodada) |
@@ -47,7 +48,7 @@ Nenhum dado vai para o ar sem passar por `pipeline/conferir.py`. Se algo estiver
 
 ## Uso dos dados
 
-Os números vêm de fontes públicas e seguem as condições de uso de cada uma (Anatel, M-Lab, IBGE). Ao reutilizar, cite a fonte original e o PreveNet. Os dados não têm IP, endereço nem nada que identifique uma pessoa: são totais e medianas por município, rede e cidade.
+Os números vêm de fontes públicas e seguem as condições de uso de cada uma (Anatel, M-Lab, IBGE; o contorno dos países é do Natural Earth, de domínio público). Ao reutilizar, cite a fonte original e o PreveNet. Os dados não têm IP, endereço nem nada que identifique uma pessoa: são totais e medianas por município, rede e cidade.
 
 O código deste repositório está aberto para leitura e sugestões; ele não vem com licença de reúso.
 

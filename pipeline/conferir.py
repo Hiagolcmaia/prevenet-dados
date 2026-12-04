@@ -12,7 +12,8 @@ resumo (por exemplo, a Anatel ainda não publicou o mês novo, ou um dado está 
 Uso:
   python pipeline/conferir.py                        confere dados/ como está
   python pipeline/conferir.py --antes /tmp/antes     e compara com a versão anterior (cópia de dados/ feita antes)
-  python pipeline/conferir.py --so anatel,mlab       só essas fontes (anatel, mlab, bairros, provedores, paises)
+  python pipeline/conferir.py --so anatel,mlab       só essas fontes (anatel, mlab, bairros, provedores, paises; paises inclui
+                                                     o contorno de reserva de cada país)
   python pipeline/conferir.py --baixar-ibge          atualiza a lista oficial de municípios pela API do IBGE
 Sem internet e sem dependências: só a biblioteca padrão do Python. Testes em tests/test_conferir.py.
 """
@@ -41,6 +42,7 @@ QUEDA_MAX = {
     'mlab_paises': 0.15,         # países com pelo menos uma rede de 100+ testes
     'mlab_paises_cidades': 0.20, # países com arquivo de cidades
     'bairros': 0.01,             # os bairros do Censo não mudam: 1% a menos é erro
+    'paises_contornos': 0.02,    # os países do Natural Earth quase nunca mudam
 }
 VEL_MAX = 20000      # Mbps: acima de 20 Gbps não é medição de internet de casa
 VEL_ANATEL_MAX = 2000  # Mbps: o pipeline da Anatel só usa planos de até 2 Gbps na média
@@ -615,7 +617,56 @@ def conferir_paises(pasta, rel):
                 elif nv in ordem and nv not in d['fontes'][f]['niveis']:
                     rel.erro(F, '%s: a fonte %s não chega ao nível %s' % (cc, f, nv), 'nível')
     rel.ok(F, '%d fontes ativas, %d países' % (len(d['fontes']), len(d['paises'])))
-    return {'paises': len(d['paises'])}
+    out = {'paises': len(d['paises'])}
+    cont = os.path.join(pasta, 'contornos')
+    if os.path.isdir(cont):
+        out['contornos'] = conferir_contornos(cont, rel)
+    return out
+
+
+def conferir_contornos(pasta, rel):
+    """o contorno de reserva de cada país (pipeline/contornos_paises.py, Natural Earth): um arquivo por código ISO de
+    duas letras, cada um com polígonos fechados, coordenadas possíveis, o código certo e o nome"""
+    F = 'Contorno dos países'
+    arqs = sorted(a for a in os.listdir(pasta) if a.endswith('.json'))
+    ok = 0
+    for arq in arqs:
+        cc = arq[:-5]
+        if not re.fullmatch(r'[A-Z]{2}', cc):
+            rel.erro(F, '%s: o nome tem de ser o código do país (duas letras maiúsculas)' % arq, 'formato'); continue
+        d = ler_json(os.path.join(pasta, arq), rel, F)
+        if d is None:
+            continue
+        fs = d.get('features') if isinstance(d, dict) and d.get('type') == 'FeatureCollection' else None
+        if not fs:
+            rel.erro(F, '%s: não é um FeatureCollection com contornos' % arq, 'formato'); continue
+        erro = ''
+        for f in fs:
+            pr, g = f.get('properties') or {}, f.get('geometry') or {}
+            if pr.get('cc') != cc or not pr.get('name'):
+                erro = 'código (%s) ou nome faltando' % pr.get('cc'); break
+            ps = [g.get('coordinates')] if g.get('type') == 'Polygon' else g.get('coordinates') if g.get('type') == 'MultiPolygon' else None
+            if not ps:
+                erro = 'geometria %s (tem de ser Polygon ou MultiPolygon)' % g.get('type'); break
+            for poli in ps:
+                for anel in poli or [[]]:
+                    if len(anel) < 4 or anel[0] != anel[-1]:
+                        erro = 'anel aberto ou com menos de 4 pontos'; break
+                    if any(not (-180 <= c[0] <= 180 and -90 <= c[1] <= 90) for c in anel):
+                        erro = 'coordenada fora do mapa'; break
+                if erro:
+                    break
+            if erro:
+                break
+        if erro:
+            rel.erro(F, '%s: %s' % (arq, erro), 'formato')
+        else:
+            ok += 1
+    if ok < 200:
+        rel.erro(F, 'só %d países com contorno (o Natural Earth tem mais de 230): parece pasta quebrada' % ok, 'contagem')
+    else:
+        rel.ok(F, '%d países' % ok)
+    return ok
 
 
 # ---------------------------------------------------------------- comparação com a versão publicada
@@ -658,6 +709,9 @@ def comparar(rel, antes, depois):
     a, d = antes.get('bairros'), depois.get('bairros')
     if a and d:
         caiu(rel, 'Bairros (IBGE)', 'O número de municípios com bairros', a['municipios'], d['municipios'], 'bairros')
+    a, d = antes.get('paises'), depois.get('paises')
+    if a and d:
+        caiu(rel, 'Contorno dos países', 'O número de países com contorno', a.get('contornos'), d.get('contornos'), 'paises_contornos')
 
 
 def conferir_tudo(pasta, rel, so=FONTES, ref=None, hoje=None):

@@ -1224,7 +1224,7 @@
    "estado": {
     "nome": "região",
     "genero": "f",
-    "zoom": 6
+    "nenhum": true
    }
   },
   "SI": {

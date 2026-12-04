@@ -20,7 +20,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -r pipeline/requirements.txt
       - name: Testes dos pipelines e da conferência (dados de exemplo)
-        run: python tests/test_anatel_mensal.py && python tests/test_anatel_resumo.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py
+        run: python tests/test_anatel_mensal.py && python tests/test_anatel_resumo.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py && python tests/test_contornos_paises.py
       - name: Guardar a versão publicada, para comparar depois
         run: cp -r dados "$RUNNER_TEMP/antes"
       - name: Lista oficial de municípios (IBGE)
