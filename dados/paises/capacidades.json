@@ -63,9 +63,10 @@
    "tipo": "declarado",
    "niveis": [
     "cidade",
-    "estado"
+    "estado",
+    "pais"
    ],
-   "arquivo": "anatel/<UF>.json (no estado, o site soma as cidades do arquivo), anatel/cidades.json",
+   "arquivo": "anatel/<UF>.json (cidade), anatel/resumo.json (estado e Brasil: as cidades somadas pelo pipeline anatel_resumo.py), anatel/cidades.json",
    "data": "mês anterior",
    "frequencia": "mensal (dia 9)",
    "licenca": "dados abertos do governo federal (Lei 12.527/2011, Decreto 8.777/2016)",
@@ -257,7 +258,8 @@
     ],
     "pais": [
      "comunidade",
-     "mlab"
+     "mlab",
+     "anatel"
     ],
     "contorno_bairro": [
      "ibge-cnefe",

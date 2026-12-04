@@ -4,6 +4,7 @@ import copy, json, os, shutil, sys, tempfile
 from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline'))
 import conferir as C
+import anatel_resumo as R
 
 HOJE = date(2026, 12, 4)
 AL = C.AL
@@ -60,6 +61,15 @@ def montar(dados, raiz=None):
         os.makedirs(os.path.dirname(f), exist_ok=True)
         with open(f, 'w', encoding='utf-8') as fh:
             json.dump(conteudo, fh, ensure_ascii=False)
+    # a Anatel somada por estado e no Brasil sai dos arquivos dos estados, como no workflow (o teste que quiser outro
+    # resumo põe 'anatel/resumo.json' nos dados); com um estado quebrado de propósito, fica sem (e a conferência acusa)
+    pasta = os.path.join(raiz, 'anatel')
+    if 'anatel/resumo.json' not in dados and os.path.isdir(pasta):
+        try:
+            with open(os.path.join(pasta, 'resumo.json'), 'w', encoding='utf-8') as fh:
+                fh.write(R.texto(R.resumir(pasta)))
+        except (Exception, SystemExit):
+            pass
     return raiz
 
 
@@ -294,6 +304,36 @@ def teste_linha_de_comando():
     finally:
         del os.environ['GITHUB_STEP_SUMMARY']
         shutil.rmtree(pasta); shutil.rmtree(antes)
+
+
+@caso
+def teste_resumo_da_anatel():
+    """a Anatel somada por estado e no Brasil (resumo.json) tem de estar em dia com os arquivos dos estados"""
+    pasta = montar(BASE)
+    certo = json.load(open(os.path.join(pasta, 'anatel', 'resumo.json'), encoding='utf-8'))
+    shutil.rmtree(pasta)
+    assert certo['c']['BR'][2] == 1500 and certo['c']['BR'][8] == 2, certo['c']['BR']
+    # arquivo de um estado mudou depois do resumo: para (o resumo ficou velho)
+    velho = com(lambda d: d.update({'anatel/resumo.json': copy.deepcopy(certo)}))
+    velho['anatel/MG.json']['c'][JF][2] = 1100
+    rel, _ = rodar(velho, so=('anatel',))
+    assert tem_erro(rel, 'resumo.json não bate com os arquivos dos estados'), rel.erros
+    # o Brasil que não é a soma dos estados
+    def br_errado(d):
+        r = copy.deepcopy(certo); r['c']['BR'][2] = 9999; d['anatel/resumo.json'] = r
+    rel, _ = rodar(com(br_errado), so=('anatel',))
+    assert tem_erro(rel, 'não é a soma dos estados'), rel.erros
+    # sem o resumo: para
+    def sem(d):
+        d['anatel/resumo.json'] = None
+    pasta = montar(com(sem)); os.remove(os.path.join(pasta, 'anatel', 'resumo.json'))
+    rel = C.Relatorio(); C.conferir_tudo(pasta, rel, ('anatel',), REF, HOJE); shutil.rmtree(pasta)
+    assert tem_erro(rel, 'falta o arquivo resumo.json'), rel.erros
+    # provedor fora da faixa no resumo (participação acima de 100%)
+    def faixa(d):
+        r = copy.deepcopy(certo); r['c']['MG'][5][0][1] = 1200; d['anatel/resumo.json'] = r
+    rel, _ = rodar(com(faixa), so=('anatel',))
+    assert tem_erro(rel, 'fora das faixas'), rel.erros
 
 
 def main():

@@ -20,7 +20,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -r pipeline/requirements.txt
       - name: Testes dos pipelines e da conferência (dados de exemplo)
-        run: python tests/test_anatel_mensal.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py
+        run: python tests/test_anatel_mensal.py && python tests/test_anatel_resumo.py && python tests/test_mlab_mensal.py && python tests/test_conferir.py
       - name: Guardar a versão publicada, para comparar depois
         run: cp -r dados "$RUNNER_TEMP/antes"
       - name: Lista oficial de municípios (IBGE)
@@ -29,6 +29,8 @@ jobs:
       - name: Provedores de todas as cidades (Anatel)
         run: python pipeline/anatel_mensal.py
         continue-on-error: true   # se a Anatel mudar o arquivo, o M-Lab ainda atualiza; a conferência mostra o mês que ficou
+      - name: Anatel somada por estado e no Brasil (níveis estado e país da resposta do site)
+        run: python pipeline/anatel_resumo.py
       - name: Velocidade medida por rede (M-Lab), Brasil e mundo
         run: python pipeline/mlab_mensal.py
       - name: Conferir antes de publicar (formato, faixas, códigos do IBGE e contagem comparada com a versão publicada)

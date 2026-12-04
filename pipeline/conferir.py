@@ -313,8 +313,72 @@ def conferir_anatel(pasta, rel, ref=None, hoje=None):
         atraso = meses_entre(mes, (hoje.year, hoje.month))
         if atraso > VELHO_MESES[F]:
             rel.aviso(F, 'o dado mais novo é de %04d-%02d (%d meses atrás): está ficando velho' % (mes + (atraso,)))
+    conferir_anatel_resumo(pasta, rel, por_uf, mes)
     rel.ok(F, '%d cidades em %d estados, mês %s' % (total, len(por_uf), '%04d-%02d' % mes if mes else '?'))
     return {'cidades': total, 'ufs': por_uf, 'mes': mes}
+
+
+def conferir_anatel_resumo(pasta, rel, por_uf, mes):
+    """resumo.json (a Anatel somada por estado e no Brasil, de pipeline/anatel_resumo.py): formato, faixas, somas que
+    batem (cada estado com as cidades dele, o Brasil com os estados) e em dia com os arquivos dos estados."""
+    F, arq = 'Anatel', 'resumo.json'
+    d = ler_json(os.path.join(pasta, arq), rel, F)
+    if d is None:
+        return
+    if not isinstance(d, dict) or set(d) != {'fonte', 'mes', 'p', 'c'} or not isinstance(d.get('c'), dict) or not isinstance(d.get('p'), list):
+        rel.erro(F, arq + ': as chaves deviam ser fonte, mes, p e c', 'formato do resumo')
+        return
+    if mes and d['mes'] != '%04d-%02d' % mes:
+        rel.erro(F, '%s: mês %r, os estados estão em %04d-%02d' % ((arq, d['mes']) + mes), 'mês do resumo')
+    if set(d['c']) != set(por_uf) | {'BR'}:
+        rel.erro(F, '%s: devia ter cada estado e o Brasil (BR); diferença: %s' % (arq, ', '.join(sorted(set(d['c']) ^ (set(por_uf) | {'BR'})))), 'estados do resumo')
+    nomes, soma_tot, soma_cid = d['p'], 0, 0
+    for k, r in sorted(d['c'].items()):
+        onde = '%s, %s' % (arq, k)
+        if not isinstance(r, list) or len(r) != 9:
+            rel.erro(F, onde + ': a linha devia ter 9 colunas', 'colunas do resumo')
+            continue
+        nome, uf2, tot, nprov, fib, provs, recl, tot_recl, n_cid = r
+        if uf2 != k or not isinstance(nome, str) or not nome.strip():
+            rel.erro(F, onde + ': nome ou sigla errados', 'nome do resumo')
+        if not (inteiro(tot) and tot > 0 and inteiro(n_cid) and n_cid > 0):
+            rel.erro(F, onde + ': total de conexões ou de cidades inválido', 'total do resumo')
+            continue
+        if k != 'BR':
+            soma_tot += tot; soma_cid += n_cid
+            if por_uf.get(k) is not None and n_cid != por_uf[k]:
+                rel.erro(F, '%s: %d cidades somadas, o arquivo do estado tem %d' % (onde, n_cid, por_uf[k]), 'cidades do resumo')
+        if not (inteiro(fib) and 0 <= fib <= 100) or not (inteiro(recl) and recl >= -1) or not (inteiro(tot_recl) and 0 <= tot_recl <= tot):
+            rel.erro(F, onde + ': fibra, reclamações ou conexões com reclamação fora da faixa', 'faixas do resumo')
+        if not isinstance(provs, list) or not provs or not (inteiro(nprov) and nprov >= len(provs)):
+            rel.erro(F, onde + ': lista de provedores vazia ou maior que o número de provedores', 'provedores do resumo')
+            continue
+        soma = 0
+        for t in provs:
+            if not isinstance(t, list) or len(t) != 12:
+                rel.erro(F, onde + ': linha de provedor devia ter 12 colunas', 'colunas do provedor no resumo')
+                continue
+            pi, share, pfib, vel, grow, selo, _res, acc, prec, top, pts, acc_rec = t
+            ok = (inteiro(pi) and 0 <= pi < len(nomes) and inteiro(share) and 0 <= share <= 1000 and inteiro(pfib) and 0 <= pfib <= 100
+                  and inteiro(vel) and 0 <= vel <= VEL_ANATEL_MAX and inteiro(grow) and -1000 <= grow <= 3001 and selo == '' and top == ''
+                  and inteiro(acc) and 1 <= acc <= tot and inteiro(prec) and prec >= -1 and inteiro(acc_rec) and 0 <= acc_rec <= acc
+                  and (pts is None or (inteiro(pts) and 20 <= pts <= 100)))
+            if not ok:
+                rel.erro(F, '%s: provedor %r fora das faixas' % (onde, t[:5]), 'faixas do provedor no resumo')
+            elif share:
+                soma += share
+        if soma > 1000 + len(provs):
+            rel.erro(F, '%s: as participações somam %.1f%%, mais que 100%%' % (onde, soma / 10), 'participações do resumo')
+    br = d['c'].get('BR')
+    if isinstance(br, list) and len(br) == 9 and (br[2] != soma_tot or br[8] != soma_cid):
+        rel.erro(F, '%s: o Brasil (%r conexões, %r cidades) não é a soma dos estados (%d, %d)' % (arq, br[2], br[8], soma_tot, soma_cid), 'Brasil do resumo')
+    # em dia com os arquivos dos estados: a mesma conta, feita de novo agora, tem de dar o mesmo arquivo
+    try:
+        import anatel_resumo
+        if anatel_resumo.resumir(pasta) != d:
+            rel.erro(F, arq + ' não bate com os arquivos dos estados: rode pipeline/anatel_resumo.py de novo', 'resumo desatualizado')
+    except (Exception, SystemExit) as e:
+        rel.erro(F, '%s: não deu para somar os estados de novo (%s)' % (arq, str(e)[:80]), 'resumo desatualizado')
 
 
 # ---------------------------------------------------------------- M-Lab

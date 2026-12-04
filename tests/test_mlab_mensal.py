@@ -35,6 +35,9 @@ def main():
     assert not any(r[0] == 999 for r in jf), 'rede com menos de 30 testes fica de fora'
     mundo = json.load(open(os.path.join(M.OUT, 'mundo.json')))
     assert mundo['com_cidades'] == ['AR', 'US'], mundo['com_cidades']
+    # o Brasil também entra no país (é o nível país da resposta "a melhor internet daqui"), sem as redes com menos de 100 testes
+    assert 'BR' in mundo['paises'] and mundo['paises']['BR'][0][0] == 28258 and not any(r[0] == 999 for r in mundo['paises']['BR']), mundo['paises'].get('BR')
+    assert 'BR' not in mundo['com_cidades'], 'as cidades do Brasil ficam no br-cidades.json'
     print('ok:', len(jf), 'redes em Juiz de Fora; países com cidades', mundo['com_cidades'])
     shutil.rmtree(tmp)
 

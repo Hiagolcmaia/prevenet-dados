@@ -2,7 +2,7 @@
 
 Lê os arquivos mensais públicos do Measurement Lab (mediana dos testes NDT por país, cidade e rede/ASN) e grava:
   dados/mlab/br-cidades.json      (todas as cidades da lista da Anatel, até 15 redes com 30+ testes cada)
-  dados/mlab/mundo.json           (todos os países com testes, até 12 redes cada)
+  dados/mlab/mundo.json           (todos os países com testes, o Brasil incluído, até 12 redes cada)
   dados/mlab/cidades/<PAÍS>.json  (fora do Brasil: as 1.000 cidades com mais testes de cada país, até 10 redes)
 Guardar mais redes por cidade faz provedores regionais (ex.: Zamix em Juiz de Fora) aparecerem.
 Uso:  python pipeline/mlab_mensal.py            (pega o mês mais recente do manifesto)
@@ -82,7 +82,7 @@ def main():
     mc = dc.merge(uc[['country_code', 'asn', 'sample_count', 'upload_p50']].rename(columns={'sample_count': 'n_up'}), how='left', on=['country_code', 'asn'])
     tot = mc.groupby('country_code').sample_count.sum().sort_values(ascending=False)
     paises, nomes_w = {}, {}
-    for cc in [c for c in tot.index if isinstance(c, str) and c and c != 'BR']:   # todos os países com testes
+    for cc in [c for c in tot.index if isinstance(c, str) and c]:   # todos os países com testes (o Brasil também: é o nível país da resposta)
         g = mc[(mc.country_code == cc) & (mc.sample_count >= 100) & (~mc.asn.isin(PULA))].sort_values('sample_count', ascending=False).head(MAX_PAIS)
         paises[cc] = [[int(r.asn), int(r.sample_count), int(round(r.download_p50)), int(round(r.upload_p50)) if pd.notna(r.upload_p50) and (r.n_up or 0) >= 50 else None, int(round(r.latency_p50))] for _, r in g.iterrows()]
         for _, r in g.iterrows():
